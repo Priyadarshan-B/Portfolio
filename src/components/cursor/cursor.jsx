@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import "./cursor.css";
 
 const CustomCursor = () => {
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [isClicked, setIsClicked] = useState(false);
-  const [isHidden, setIsHidden] = useState(false); 
+  const [isHidden, setIsHidden] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -43,6 +45,10 @@ const CustomCursor = () => {
     };
   }, []);
 
+  if (location.pathname.includes("/projects-universe")) {
+    return null;
+  }
+
   return (
     <div
       className={`custom-cursor ${isClicked ? "clicked" : ""} ${isHidden ? "hidden" : ""}`}
@@ -52,4 +58,3 @@ const CustomCursor = () => {
 };
 
 export default CustomCursor;
-

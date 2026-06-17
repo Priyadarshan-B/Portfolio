@@ -18,6 +18,8 @@ const Project = () => {
   const [previewImage, setPreviewImage] = useState(null);
   const [imageLoading, setImageLoading] = useState({});
   const [modalImageLoading, setModalImageLoading] = useState({});
+  
+  // navigate is already initialized here
   const navigate = useNavigate();
 
   const handleOpen = (project) => {
@@ -61,6 +63,8 @@ const Project = () => {
   return (
     <div className="min-h-screen w-full py-8 px-4 sm:px-6 lg:px-8  from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
       <div className="max-w-7xl mx-auto">
+        
+        {/* HEADER SECTION */}
         <div className="text-center mb-12" data-aos="fade-down">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-fontDark mb-4">
             All Projects
@@ -69,6 +73,20 @@ const Project = () => {
             Explore my latest work and creative solutions across various
             technologies
           </p>
+          
+          {/* --- NEW CINEMATIC UNIVERSE BUTTON --- */}
+         <div className="mt-8 hidden md:flex justify-center">
+    <button
+      onClick={() => navigate('/projects-universe')}
+      className="px-8 py-3 bg-gradient-to-r from-indigo-900 via-purple-800 to-indigo-900 border border-indigo-500/30 hover:border-cyan-400/60 text-white rounded-full font-mono text-sm tracking-widest uppercase shadow-[0_0_20px_rgba(79,70,229,0.3)] hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] transition-all duration-300 transform hover:-translate-y-1 relative overflow-hidden group"
+    >
+      {/* Subtle hover glow effect inside the button */}
+      <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/0 via-cyan-400/20 to-cyan-400/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
+      <span className="relative z-10"> Explore My Universe</span>
+    </button>
+  </div>
+          {/* ------------------------------------- */}
+          
         </div>
 
         <Masonry

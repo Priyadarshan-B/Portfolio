@@ -16,6 +16,7 @@ import Project from "./pages/projects/project";
 import Contact from "./pages/contact/contact";
 import Skill from "./pages/skill/skill";
 import Background from "./components/background/background";
+import ProjectsPage from './pages/ProjectsPage';
 
 import "vanta/dist/vanta.topology.min";
 import "./components/loader.css";
@@ -90,6 +91,7 @@ const App = () => {
               }
             />
             <Route path="/project" element={<Project />} />
+            <Route path="/projects-universe" element={<ProjectsPage />} />
           </Routes>
         </>
       ) : (

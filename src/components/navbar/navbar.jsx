@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+// 1. Import useLocation from react-router-dom
+import { useLocation } from "react-router-dom";
 import {
   Navbar,
   NavbarBrand,
@@ -31,6 +33,9 @@ const menuItems = [
 const CustomNavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  
+  // 2. Initialize the location hook
+  const location = useLocation();
 
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({
@@ -80,6 +85,11 @@ const CustomNavBar = () => {
     return () =>
       document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
+
+  // 3. The Magic Gatekeeper: If we are in the space universe, return absolutely nothing.
+  if (location.pathname === '/projects-universe') {
+    return null;
+  }
 
   return (
     <>
@@ -210,8 +220,6 @@ const CustomNavBar = () => {
                 dark:border-gray-700
               "
             >
-            
-
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 Explore my portfolio
               </p>
