@@ -9,7 +9,7 @@ import { SECTORS } from "../../data/projects";
 
 // --- PRELOAD AUDIO ---
 const SFX = {
-  locked: new Howl({ src: ["/sounds/target_locked.mp3"], volume: 0.8 }),
+  locked: new Howl({ src: ["/sounds/target_locked.mp3"], volume: 0.08, rate: 0.7 }),
 };
 
 function CameraInitializer() {

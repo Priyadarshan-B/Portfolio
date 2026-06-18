@@ -9,17 +9,10 @@ export default function SpaceLoader({ onComplete }) {
   const warpLinesRef = useRef(null);
   const launchAudioRef = useRef(null);
 
-  // // Initialize Audio with Howler
-  // const launchAudio = useMemo(() => new Howl({
-  //   src: ['/sounds/rocket_launch.mp3'],
-  //   volume: 0,
-  //   preload: true
-  // }), []);
-
   useEffect(() => {
     launchAudioRef.current = new Howl({
       src: ['/sounds/rocket_launch.mp3'],
-      volume: 0,
+      volume: 0.1,
       preload: true
     });
     // 1. Initial Floating Engine State
@@ -50,19 +43,16 @@ export default function SpaceLoader({ onComplete }) {
   const triggerLaunch = () => {
     // 1. Removed localStorage.setItem completely so it always plays
     
-    // 2. Grab the audio instance from the ref
     const audio = launchAudioRef.current;
     
     if (audio) {
-      // Smoothly fade in the launch sound
       audio.play();
-      audio.fade(0, 0.8, 500);
+      audio.fade(0, 0.07, 500);
     }
 
     const tl = gsap.timeline({
       onComplete: () => {
         if (audio) {
-          // Fade audio out smoothly over 2 seconds into the next screen
           audio.fade(audio.volume(), 0, 2000);
           setTimeout(() => audio.stop(), 2000);
         }
@@ -200,7 +190,6 @@ export default function SpaceLoader({ onComplete }) {
         <div className="absolute bottom-10 right-[-30px] w-10 h-5 bg-gradient-to-l from-slate-600 to-slate-400 rotate-[20deg] rounded-r-full shadow-md z-0"></div>
 
         {/* Vertical Fin */}
-        {/* <div className="absolute top-5 w-3 h-8 bg-gradient-to-b from-slate-300 to-slate-600 clip-triangle z-20">  </div> */}
 
         {/* Main Engine Cluster */}
         <div className="relative flex flex-col items-center -mt-1 z-0">

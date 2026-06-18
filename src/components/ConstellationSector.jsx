@@ -19,11 +19,12 @@ const CONSTELLATION_COORDS = {
 const SFX = {
   locked: new Howl({
     src: ["/sounds/target_locked.mp3"],
-    volume: 0.8,
+    volume: 0.1,
+    rate: 0.7,
   }),
   connection: new Howl({
     src: ["/sounds/connection.mp3"],
-    volume: 0.7,
+    volume: 0.01,
     loop: true,
   }),
 };
@@ -76,7 +77,8 @@ export default function ConstellationSector({
     setIsScanning(true);
 
     if (!isMuted) {
-      SFX.connection.volume(0.7);
+      SFX.connection.rate(0.5);
+      SFX.connection.volume(0.09);
       SFX.connection.stop();
       SFX.connection.play();
     }
@@ -158,7 +160,6 @@ export default function ConstellationSector({
 
     setTargetingProjectId(project.id);
 
-    // Play Target Locked High-Quality Sound
     SFX.locked.play();
 
     setTimeout(() => {
@@ -181,7 +182,6 @@ export default function ConstellationSector({
       ></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#000_100%)] opacity-90 z-0"></div>
 
-      {/* --- UNIFIED FLOATING UI WRAPPER --- */}
       <div
         ref={uiFloatRef}
         className="absolute inset-0 w-full h-full pointer-events-none z-50"

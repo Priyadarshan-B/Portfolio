@@ -58,7 +58,7 @@ export default function ProjectsPage() {
     // Initialize typing sound securely
     typingAudioRef.current = new Howl({
       src: ["/sounds/typing.mp3"],
-      volume: 0.6,
+      volume: 0.07,
       loop: true,
     });
 
@@ -85,11 +85,13 @@ export default function ProjectsPage() {
         src: ["/sounds/space_ambient.mp3"],
         loop: true,
         volume: 0,
+        rate: 0.7
       }),
       breathe: new Howl({
         src: ["/sounds/breathe.mp3"],
         loop: true,
         volume: 0,
+        rate: 0.7
       }),
     }),
     [],
@@ -103,8 +105,8 @@ export default function ProjectsPage() {
     if (arSequenceDone) {
       bgAudio.ambient.play();
       bgAudio.breathe.play();
-      bgAudio.ambient.fade(0, 0.4, 4000);
-      bgAudio.breathe.fade(0, 0.3, 4000);
+      bgAudio.ambient.fade(0, 0.2, 4000);
+      bgAudio.breathe.fade(0, 0.1, 4000);
     }
     return () => {
       bgAudio.ambient.stop();

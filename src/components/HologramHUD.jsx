@@ -7,7 +7,7 @@ import { projectImageArrays } from '../data/projects';
 const SFX = {
   typing: new Howl({ 
     src: ["/sounds/typing.mp3"], 
-    volume: 0.5, 
+    volume: 0.07, 
     loop: true // Continuously loop until explicitly stopped
   }),
 };
@@ -44,7 +44,6 @@ const TypewriterText = ({ text, delay = 0, speed = 20, className, isMuted }) => 
     return () => {
       clearTimeout(timer);
       clearTimeout(initialDelay);
-      // Failsafe: Stop sound if the component is unmounted (e.g., user closes HUD early)
       if (soundId !== null) {
         SFX.typing.stop(soundId);
       }
@@ -57,11 +56,9 @@ const TypewriterText = ({ text, delay = 0, speed = 20, className, isMuted }) => 
 export default function HologramHUD({ project, onClose, isMuted }) {
   const containerRef = useRef(null);
   
-  // Holographic Image Carousel State
   const [currentImg, setCurrentImg] = useState(0);
   const images = projectImageArrays[project.id] || [];
 
-  // GLOBAL MUTE SYNC
   useEffect(() => {
     Howler.mute(isMuted);
   }, [isMuted]);
@@ -73,12 +70,11 @@ export default function HologramHUD({ project, onClose, isMuted }) {
     );
   }, []);
 
-  // Auto-play the image data stream
   useEffect(() => {
     if (images.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentImg((prev) => (prev + 1) % images.length);
-    }, 3500); // Cycles every 3.5 seconds
+    }, 3500); 
     return () => clearInterval(interval);
   }, [images.length]);
 
@@ -108,7 +104,6 @@ export default function HologramHUD({ project, onClose, isMuted }) {
             {/* Left Column: Image Stream & Links */}
             <div className="space-y-4">
               
-              {/* --- HOLOGRAPHIC CAROUSEL --- */}
               <div className="w-full h-56 bg-cyan-950/50 border border-cyan-700/50 rounded flex items-center justify-center overflow-hidden relative group">
                 
                 {images.length > 0 ? (
