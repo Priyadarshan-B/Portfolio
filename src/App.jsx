@@ -1,120 +1,63 @@
-import React, { useEffect, useState } from "react";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
-import "aos/dist/aos.css";
-import "./App.css";
-import AOS from "aos";
-import CustomCursor from "./components/cursor/cursor";
-import CustomNavbar from "./components/navbar/navbar";
-import Home from "./pages/home/home";
-import About from "./pages/about/about";
-import Project from "./pages/projects/project";
-import Contact from "./pages/contact/contact";
-import Skill from "./pages/skill/skill";
-import Background from "./components/background/background";
-import ProjectsPage from './pages/ProjectsPage';
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { ScrollTrigger } from './lib/gsap'
+import { startSmoothScroll, stopSmoothScroll, scrollToTarget } from './lib/smoothScroll'
+import Preloader from './components/layout/Preloader'
+import Navbar from './components/layout/Navbar'
+import Cursor from './components/layout/Cursor'
+import Aurora from './components/layout/Aurora'
+import ScrollProgress from './components/layout/ScrollProgress'
+import Particles from './components/layout/Particles'
+import SideRails from './components/layout/SideRails'
+import Home from './pages/Home'
 
-import "vanta/dist/vanta.topology.min";
-import "./components/loader.css";
+const Universe = lazy(() => import('./pages/Universe'))
 
-const App = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const location = useLocation();
+function Shell() {
+  const { pathname, hash } = useLocation()
+  const [ready, setReady] = useState(() => window.location.pathname !== '/')
+  const home = pathname === '/'
 
   useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: false,
-    });
+    startSmoothScroll()
+    return stopSmoothScroll
+  }, [])
 
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, []);
+  // reset scroll on route change / honour /#hash links
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    if (home && hash) setTimeout(() => scrollToTarget(hash, { immediate: true }), 50)
+    const t = setTimeout(() => ScrollTrigger.refresh(), 150)
+    return () => clearTimeout(t)
+  }, [pathname, hash, home])
 
   return (
-    <div className="app-container">
-      {isLoaded ? (
-        <>
-          <div className="cursor">
-            <CustomCursor />
-          </div>
+    <>
+      {!ready && home && <Preloader onDone={() => setReady(true)} />}
+      <Routes>
+        <Route path="/universe" element={
+          <Suspense fallback={<div className="grid h-svh place-items-center bg-[#030a1c] text-sm tracking-[0.4em] text-white/60">LOADING UNIVERSE…</div>}>
+            <Universe />
+          </Suspense>
+        } />
+        <Route path="*" element={<>
+          <Aurora />
+          <Particles />
+          <ScrollProgress />
+          <SideRails ready={ready || !home} />
+          <Navbar ready={ready || !home} />
+          <Home ready={ready} />
+        </>} />
+      </Routes>
+      <Cursor />
+    </>
+  )
+}
 
-          {location.pathname !== "/project" && <CustomNavbar />}
-
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <>
-                  <div
-                    id="home"
-                    className="section pt-32 h-screen flex items-center justify-center"
-                  >
-                    <Home />
-                  </div>
-
-                  <div
-                    id="about"
-                    className="section pt-24 flex items-center justify-center"
-                  >
-                    <About />
-                  </div>
-
-                  <div
-                    id="skill"
-                    className="section pt-16 flex items-center justify-center"
-                  >
-                    <Skill />
-                  </div>
-
-                  <div
-                    id="project"
-                    className="section pt-16 flex items-center justify-center"
-                  >
-                    <Project />
-                  </div>
-
-                  <div
-                    id="contact"
-                    className="section pt-16 pb-1 flex items-center justify-center"
-                  >
-                    <Contact />
-                  </div>
-                </>
-              }
-            />
-            <Route path="/project" element={<Project />} />
-            <Route path="/projects-universe" element={<ProjectsPage />} />
-          </Routes>
-        </>
-      ) : (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            height: "100vh",
-          }}
-        >
-          <div className="loader"></div>
-        </div>
-      )}
-      <Background />
-    </div>
-  );
-};
-
-const AppWrap = () => (
-  <Router>
-    <App />
-  </Router>
-);
-
-export default AppWrap;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Shell />
+    </BrowserRouter>
+  )
+}
