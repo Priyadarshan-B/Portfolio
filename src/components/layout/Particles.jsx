@@ -31,8 +31,8 @@ export default function Particles() {
         return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
       }
       try {
-        rgb = toRgb(cs.getPropertyValue('--shade')) || rgb
-        rgb2 = toRgb(cs.getPropertyValue('--accent')) || rgb2
+        rgb = toRgb(cs.getPropertyValue('--accent')) || rgb
+        rgb2 = toRgb(cs.getPropertyValue('--accent2')) || rgb2
       } catch {
         /* keep defaults */
       }

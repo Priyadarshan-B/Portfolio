@@ -4,20 +4,45 @@ import * as THREE from 'three'
 import { rng } from '../lib/rand'
 import { nebulaVert, nebulaFrag, starVert, starFrag } from './shaders'
 
-export function Nebula() {
+export function Nebula({ mood }) {
   const mat = useRef()
-  useFrame((s) => {
-    mat.current.uniforms.uTime.value = s.clock.elapsedTime
+  const bg = useMemo(() => new THREE.Color(mood.bg), [mood.bg])
+  const a = useMemo(() => new THREE.Color(mood.a), [mood.a])
+  const b = useMemo(() => new THREE.Color(mood.b), [mood.b])
+  const c = useMemo(() => new THREE.Color(mood.c), [mood.c])
+
+  useFrame((s, dt) => {
+    const u = mat.current.uniforms
+    u.uTime.value = s.clock.elapsedTime
+    const k = Math.min(1, dt * 3)
+    u.uBg.value.lerp(bg, k)
+    u.uColA.value.lerp(a, k)
+    u.uColB.value.lerp(b, k)
+    u.uColC.value.lerp(c, k)
   })
+
   return (
     <mesh renderOrder={-10} frustumCulled={false}>
       <sphereGeometry args={[1800, 48, 32]} />
-      <shaderMaterial ref={mat} vertexShader={nebulaVert} fragmentShader={nebulaFrag} uniforms={{ uTime: { value: 0 } }} side={THREE.BackSide} depthWrite={false} />
+      <shaderMaterial
+        ref={mat}
+        vertexShader={nebulaVert}
+        fragmentShader={nebulaFrag}
+        uniforms={{
+          uTime: { value: 0 },
+          uBg: { value: bg.clone() },
+          uColA: { value: a.clone() },
+          uColB: { value: b.clone() },
+          uColC: { value: c.clone() },
+        }}
+        side={THREE.BackSide}
+        depthWrite={false}
+      />
     </mesh>
   )
 }
 
-const palette = ['#ffffff', '#e4e6ef', '#c4c8d6', '#9ca2b4', '#d6dae6'].map((c) => new THREE.Color(c))
+const palette = ['#ffffff', '#cfe3ff', '#a5f3fc', '#c4b5fd', '#fde68a'].map((c) => new THREE.Color(c))
 
 export function Stars({ count = 4000 }) {
   const mat = useRef()
@@ -34,7 +59,7 @@ export function Stars({ count = 4000 }) {
       const th = rand() * Math.PI * 2
       const ph = Math.acos(2 * rand() - 1)
       pos.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3)
-      size[i] = rand() ** 3 * 4.8 + 1.1
+      size[i] = rand() ** 3 * 5 + 1.1
       phase[i] = rand()
       palette[(rand() * palette.length) | 0].toArray(color, i * 3)
     }

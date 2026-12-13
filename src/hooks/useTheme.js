@@ -11,7 +11,7 @@ const getSnapshot = () => (document.documentElement.classList.contains('dark') ?
 
 function apply(next) {
   document.documentElement.classList.toggle('dark', next === 'dark')
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#070709' : '#f4f4f6')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#07070c' : '#f4f6fc')
   try {
     localStorage.setItem('theme', next)
   } catch {
@@ -20,8 +20,8 @@ function apply(next) {
 }
 
 /**
- * Switches between dark and light shade palettes (zero gradients) with an
- * animated circular reveal from the toggle button.
+ * Switches between vibrant solid Light Mode and deep colorful Dark Mode
+ * with a circular View Transitions / GSAP reveal from the toggle button.
  */
 export function useTheme() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, () => 'dark')
@@ -49,7 +49,7 @@ export function useTheme() {
     }
 
     const wash = document.createElement('div')
-    wash.style.cssText = `position:fixed;inset:0;z-index:190;pointer-events:none;background:${next === 'dark' ? '#070709' : '#f4f4f6'}`
+    wash.style.cssText = `position:fixed;inset:0;z-index:190;pointer-events:none;background:${next === 'dark' ? '#07070c' : '#f4f6fc'}`
     document.body.appendChild(wash)
     gsap
       .timeline({ onComplete: () => wash.remove() })

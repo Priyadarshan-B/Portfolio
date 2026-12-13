@@ -32,9 +32,9 @@ export default function Aurora() {
 
   return (
     <div ref={root} aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
-      {/* Subtle dark shade architectural planes (zero gradients, zero heavy blur filters) */}
-      <div className="bg-plane absolute -left-[6vw] top-[8vh] h-[42vh] w-[42vw] rounded-[3rem] border border-line/50 bg-bg2/65 will-change-transform" />
-      <div className="bg-plane absolute -right-[8vw] bottom-[10vh] h-[38vh] w-[36vw] rounded-[3rem] border border-line/40 bg-surface/40 will-change-transform" />
+      {/* Subtle solid geometric accent planes (zero gradients, zero heavy blur filters) */}
+      <div className="bg-plane absolute -left-[6vw] top-[8vh] h-[42vh] w-[42vw] rounded-[3rem] border border-accent/15 bg-accent/[0.03] will-change-transform" />
+      <div className="bg-plane absolute -right-[8vw] bottom-[10vh] h-[38vh] w-[36vw] rounded-[3rem] border border-accent2/15 bg-accent2/[0.03] will-change-transform" />
 
       {/* Crisp hairline architectural grid */}
       <div

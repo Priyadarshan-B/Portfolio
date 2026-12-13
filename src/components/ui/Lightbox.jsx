@@ -122,7 +122,7 @@ export default function Lightbox({ images, index = 0, title = '', origin, onClos
     else if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && frame.current?.contains(e.target)) setZoom((z) => !z)
   }
 
-  const btn = 'lb-ui grid size-10 place-items-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-line-strong hover:bg-card-hover sm:size-11'
+  const btn = 'lb-ui grid size-10 place-items-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:border-white/40 hover:bg-white/20 sm:size-11'
   const src = images[i]
 
   return createPortal(
@@ -132,12 +132,12 @@ export default function Lightbox({ images, index = 0, title = '', origin, onClos
       aria-modal="true"
       aria-label={`${title} image ${i + 1} of ${n}`}
       data-lenis-prevent
-      className="invisible fixed inset-0 z-[150] flex flex-col bg-[#050507]/95 text-fg backdrop-blur-xl"
+      className="invisible fixed inset-0 z-[150] flex flex-col bg-[#070914]/95 text-white backdrop-blur-xl"
     >
       <header className="flex items-center justify-between gap-3 p-3 sm:p-5">
-        <p className="lb-ui min-w-0 truncate font-mono text-xs tracking-widest text-muted">
-          <span className="text-fg">{String(i + 1).padStart(2, '0')}</span> / {String(n).padStart(2, '0')}
-          <span className="ml-3 hidden sm:inline text-shade">{title}</span>
+        <p className="lb-ui min-w-0 truncate font-mono text-xs tracking-widest text-white/65">
+          <span className="text-white">{String(i + 1).padStart(2, '0')}</span> / {String(n).padStart(2, '0')}
+          <span className="ml-3 hidden text-white/80 sm:inline">{title}</span>
         </p>
         <div className="flex gap-2">
           <button onClick={() => setZoom((z) => !z)} aria-label={zoom ? 'Zoom out' : 'Zoom in'} className={btn}>
@@ -202,8 +202,8 @@ export default function Lightbox({ images, index = 0, title = '', origin, onClos
                 }}
                 aria-label={`Show image ${k + 1}`}
                 aria-current={k === i || undefined}
-                className={`block h-12 w-20 overflow-hidden rounded-lg border bg-surface transition-all duration-300 sm:h-14 sm:w-24 ${
-                  k === i ? 'border-accent opacity-100' : 'border-line opacity-45 hover:opacity-90'
+                className={`block h-12 w-20 overflow-hidden rounded-lg border bg-[#0b0e1e] transition-all duration-300 sm:h-14 sm:w-24 ${
+                  k === i ? 'border-[#4f8cff] opacity-100' : 'border-white/15 opacity-50 hover:opacity-95'
                 }`}
               >
                 <SmartImage src={s} alt="" title={`0${k + 1}`} subtitle="Shot" className="size-full object-cover object-top" />

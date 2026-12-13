@@ -22,7 +22,7 @@ export default function Toast({ toast, onDone }) {
       aria-live="polite"
       className="glass invisible fixed bottom-6 left-1/2 z-[110] flex w-[min(92vw,26rem)] -translate-x-1/2 items-start gap-3 rounded-2xl border-line-strong bg-bg2 p-4 shadow-2xl"
     >
-      {ok ? <CheckCircle2 className="mt-0.5 shrink-0 text-fg" size={19} /> : <XCircle className="mt-0.5 shrink-0 text-shade" size={19} />}
+      {ok ? <CheckCircle2 className="mt-0.5 shrink-0 text-emerald" size={19} /> : <XCircle className="mt-0.5 shrink-0 text-rose" size={19} />}
       <div>
         <p className="font-semibold text-fg">{toast.title}</p>
         <p className="text-sm text-shade">{toast.text}</p>

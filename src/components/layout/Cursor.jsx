@@ -75,7 +75,7 @@ export default function Cursor() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden [@media(hover:hover)_and_(pointer:fine)]:block">
-      <div ref={ring} className="fixed left-0 top-0 size-9 rounded-full border border-accent/60 bg-accent/[0.03]" />
+      <div ref={ring} className="fixed left-0 top-0 size-9 rounded-full border border-accent2/75 bg-accent/[0.04]" />
       <div ref={dot} className="fixed left-0 top-0 size-2 rounded-full bg-accent" />
     </div>
   )

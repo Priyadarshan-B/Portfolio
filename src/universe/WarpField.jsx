@@ -69,7 +69,7 @@ export default function WarpField() {
   return (
     <instancedMesh ref={mesh} args={[null, null, COUNT]} frustumCulled={false} visible={false}>
       <boxGeometry args={[1, 1, 1]} />
-      <meshBasicMaterial color="#e8e8f2" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+      <meshBasicMaterial color="#93c5fd" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
     </instancedMesh>
   )
 }

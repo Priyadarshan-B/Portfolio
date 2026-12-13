@@ -6,13 +6,20 @@ import SectionHeading from '../components/ui/SectionHeading'
 import { about, profile, services, skillGroups } from '../data/profile'
 import { projects } from '../data/projects'
 
-const icons = { layout: Layout, server: Server, cloud: Cloud, rocket: Rocket, chart: BarChart3 }
+const icons = {
+  layout: { Icon: Layout, tone: 'bg-accent/15 text-accent border-accent/30 group-hover:bg-accent group-hover:text-white' },
+  server: { Icon: Server, tone: 'bg-emerald/15 text-emerald border-emerald/30 group-hover:bg-emerald group-hover:text-white' },
+  cloud: { Icon: Cloud, tone: 'bg-accent2/15 text-accent2 border-accent2/30 group-hover:bg-accent2 group-hover:text-white' },
+  chart: { Icon: BarChart3, tone: 'bg-amber/15 text-amber border-amber/30 group-hover:bg-amber group-hover:text-white' },
+  rocket: { Icon: Rocket, tone: 'bg-accent3/15 text-accent3 border-accent3/30 group-hover:bg-accent3 group-hover:text-white' },
+}
+
 const techCount = skillGroups.reduce((n, g) => n + g.items.length, 0)
 const stats = [
-  { value: projects.length, suffix: '+', label: 'Projects shipped' },
-  { value: techCount, suffix: '+', label: 'Technologies' },
-  { value: services.length, suffix: '', label: 'Core disciplines' },
-  { value: 100, suffix: '%', label: 'Delivery focus' },
+  { value: projects.length, suffix: '+', label: 'Projects shipped', color: 'text-accent' },
+  { value: techCount, suffix: '+', label: 'Technologies', color: 'text-accent2' },
+  { value: services.length, suffix: '', label: 'Core disciplines', color: 'text-emerald' },
+  { value: 100, suffix: '%', label: 'Delivery focus', color: 'text-accent3' },
 ]
 
 export default function About() {
@@ -21,7 +28,6 @@ export default function About() {
 
   useGSAP(
     () => {
-      // Stat numbers counter + settle scale pulse
       gsap.utils.toArray('.count').forEach((el) => {
         const end = Number(el.dataset.value)
         if (prefersReducedMotion()) {
@@ -39,14 +45,13 @@ export default function About() {
             el.textContent = o.v
           },
           onComplete: () => {
-            gsap.fromTo(el, { scale: 1.08 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' })
+            gsap.fromTo(el, { scale: 1.1 }, { scale: 1, duration: 0.4, ease: 'back.out(2)' })
           },
         })
       })
 
       if (prefersReducedMotion()) return
 
-      // Vertical spine line draw on the story card
       gsap.from('.about-spine', {
         scaleY: 0,
         duration: 1.3,
@@ -54,7 +59,6 @@ export default function About() {
         scrollTrigger: { trigger: '.about-story', start: 'top 82%', once: true },
       })
 
-      // Story points slide-in
       gsap.from('.about-point', {
         x: -24,
         autoAlpha: 0,
@@ -64,7 +68,6 @@ export default function About() {
         scrollTrigger: { trigger: '.about-story', start: 'top 80%', once: true },
       })
 
-      // Service cards 3D batch reveal
       const cards = gsap.utils.toArray('.srv-card')
       gsap.set(cards, { autoAlpha: 0, y: 36, rotationX: 10 })
       ScrollTrigger.batch(cards, {
@@ -93,10 +96,10 @@ export default function About() {
         <div className="grid gap-4 md:grid-cols-6 lg:grid-cols-12">
           <article data-reveal="up" className="about-story glass spot rounded-3xl p-6 sm:p-9 md:col-span-6 lg:col-span-7">
             <div className="relative space-y-6 pl-6 sm:pl-7">
-              <span aria-hidden className="about-spine absolute bottom-2 left-1 top-2 w-px origin-top bg-line-strong" />
+              <span aria-hidden className="about-spine absolute bottom-2 left-1 top-2 w-[2px] origin-top rounded-full bg-accent/40" />
               {about.map((a, i) => (
                 <div key={a.title} className="about-point relative flex gap-4 sm:gap-5">
-                  <span className="font-mono text-xs text-muted pt-1">0{i + 1}</span>
+                  <span className="pt-1 font-mono text-xs font-semibold text-accent2">0{i + 1}</span>
                   <div>
                     <h3 className="font-display text-lg font-semibold text-fg sm:text-xl">{a.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-shade sm:text-base">{a.text}</p>
@@ -109,26 +112,26 @@ export default function About() {
           <div className="grid grid-cols-2 gap-4 md:col-span-6 lg:col-span-5">
             {stats.map((s) => (
               <div key={s.label} data-reveal="scale" className="glass spot flex flex-col justify-between rounded-3xl p-5 sm:p-6">
-                <p className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                  <span className="count inline-block text-fg" data-value={s.value}>
+                <p className={`font-display text-4xl font-bold tracking-tight sm:text-5xl ${s.color}`}>
+                  <span className="count inline-block" data-value={s.value}>
                     {s.value}
                   </span>
-                  <span className="shade-text">{s.suffix}</span>
+                  <span>{s.suffix}</span>
                 </p>
-                <p className="mt-4 text-xs text-muted sm:text-sm">{s.label}</p>
+                <p className="mt-4 text-xs font-medium text-muted sm:text-sm">{s.label}</p>
               </div>
             ))}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 md:col-span-6 lg:col-span-12 lg:grid-cols-5">
             {services.map((s) => {
-              const Icon = icons[s.icon]
+              const { Icon, tone } = icons[s.icon]
               return (
                 <article
                   key={s.title}
                   className="srv-card glass spot group rounded-3xl p-6 last:sm:col-span-2 lg:last:col-span-1"
                 >
-                  <span className="grid size-12 place-items-center rounded-2xl border border-line bg-surface text-fg transition-all duration-500 group-hover:-rotate-6 group-hover:scale-105 group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
+                  <span className={`grid size-12 place-items-center rounded-2xl border transition-all duration-500 group-hover:-rotate-6 group-hover:scale-105 ${tone}`}>
                     <Icon size={21} />
                   </span>
                   <h3 className="mt-5 font-display text-lg font-semibold text-fg">{s.title}</h3>
@@ -141,10 +144,10 @@ export default function About() {
 
         <div className="mt-5 flex flex-wrap gap-3 text-xs text-shade sm:text-sm" data-reveal="up">
           <span className="glass inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2">
-            <MapPin size={14} className="text-fg" /> {profile.location}
+            <MapPin size={14} className="text-accent" /> {profile.location}
           </span>
           <span className="glass inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2">
-            <Coffee size={14} className="text-fg" /> Always learning, always shipping
+            <Coffee size={14} className="text-amber" /> Always learning, always shipping
           </span>
         </div>
       </div>

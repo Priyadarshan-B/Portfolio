@@ -21,58 +21,87 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent2: var(--accent2);
   --color-accent3: var(--accent3);
+  --color-emerald: var(--emerald);
+  --color-amber: var(--amber);
+  --color-rose: var(--rose);
   --animate-float: float 7s ease-in-out infinite;
   @keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
 }
 
+/* Vibrant solid-color Light Mode (zero gradients) */
 :root {
-  --bg: #f4f4f6;
-  --bg2: #ebebf0;
-  --surface: #e4e4eb;
+  --bg: #f4f6fc;
+  --bg2: #e9eefb;
+  --surface: #e0e7f8;
   --card: #ffffff;
-  --card-hover: #f9f9fb;
-  --fg: #0b0b0f;
-  --shade: #484854;
-  --muted: #6f6f7d;
-  --line: rgba(11, 11, 15, 0.09);
-  --line-strong: rgba(11, 11, 15, 0.22);
-  --accent: #121218;
-  --accent-hover: #262632;
-  --accent2: #525260;
-  --accent3: #b8b8c4;
-  --sec-fullstack: #18181f;
-  --sec-frontend: #464652;
-  --sec-backend: #5e6370;
-  --sec-enterprise: #2c2c38;
+  --card-hover: #f0f4ff;
+  --fg: #0b132b;
+  --shade: #364568;
+  --muted: #5c6c91;
+  --line: rgba(37, 99, 235, 0.14);
+  --line-strong: rgba(37, 99, 235, 0.34);
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent2: #0891b2;
+  --accent3: #7c3aed;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --sec-fullstack: #2563eb;
+  --sec-frontend: #d97706;
+  --sec-backend: #059669;
+  --sec-enterprise: #7c3aed;
   color-scheme: light;
 }
 
+/* Rich Dark Mode with crisp solid accents (zero gradients) */
 .dark {
-  --bg: #070709;
-  --bg2: #0c0c10;
-  --surface: #131318;
-  --card: #101015;
-  --card-hover: #17171f;
-  --fg: #f3f3f6;
-  --shade: #a6a6b4;
-  --muted: #7b7b89;
-  --line: rgba(255, 255, 255, 0.085);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --accent: #e6e6ee;
-  --accent-hover: #ffffff;
-  --accent2: #a0a0ae;
-  --accent3: #565664;
-  --sec-fullstack: #e4e4ec;
-  --sec-frontend: #b8bcc8;
-  --sec-backend: #8f96a6;
-  --sec-enterprise: #d0d3dc;
+  --bg: #07070c;
+  --bg2: #0c0d16;
+  --surface: #131523;
+  --card: #10121d;
+  --card-hover: #171a2b;
+  --fg: #f3f5fc;
+  --shade: #a6b2d0;
+  --muted: #7884a6;
+  --line: rgba(96, 140, 255, 0.14);
+  --line-strong: rgba(96, 140, 255, 0.35);
+  --accent: #4f8cff;
+  --accent-hover: #6aa0ff;
+  --accent2: #22d3ee;
+  --accent3: #a78bfa;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --sec-fullstack: #4f8cff;
+  --sec-frontend: #fbbf24;
+  --sec-backend: #34d399;
+  --sec-enterprise: #a78bfa;
   color-scheme: dark;
 }
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: var(--accent3) var(--bg);
+  scrollbar-color: color-mix(in oklab, var(--fg) 20%, transparent) transparent;
   -webkit-text-size-adjust: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--fg) 18%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--fg) 34%, transparent);
 }
 
 html.lenis,
@@ -99,11 +128,11 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: var(--bg);
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent2);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -119,7 +148,7 @@ img {
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1.25px color-mix(in oklab, var(--fg) 18%, transparent);
+    -webkit-text-stroke: 1.35px color-mix(in oklab, var(--accent) 28%, transparent);
   }
 
   .section {
@@ -133,12 +162,12 @@ img {
   }
 
   .shade-text {
-    color: var(--shade);
+    color: var(--accent);
   }
 
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em];
-    color: var(--shade);
+    color: var(--accent2);
     border: 1px solid var(--line);
     background-color: var(--surface);
   }
@@ -153,8 +182,8 @@ img {
 
   .btn-primary {
     background-color: var(--accent);
-    color: var(--bg);
-    box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    box-shadow: 0 12px 30px -12px color-mix(in oklab, var(--accent) 60%, transparent);
   }
 
   .btn-primary:hover {
@@ -170,9 +199,10 @@ img {
 
   .btn-ghost:hover {
     background-color: var(--card-hover);
-    border-color: var(--line-strong);
+    border-color: var(--accent);
   }
 
+  /* Pure solid-color interactive elevation (zero gradients) */
   .spot {
     position: relative;
     isolation: isolate;

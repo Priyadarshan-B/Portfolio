@@ -9,28 +9,36 @@ const steps = [
     title: 'Discover',
     text: 'Understand the goal, the users and the constraints. Turn fuzzy ideas into a clear scope, data model and milestones.',
     tags: ['Requirements', 'User flows', 'Scope'],
+    tone: 'border-accent/35 bg-accent/12 text-accent group-hover:bg-accent group-hover:text-white',
+    labelTone: 'text-accent',
   },
   {
     Icon: PenTool,
     title: 'Design',
     text: 'Wireframes to polished UI — responsive layouts, accessible components and motion that guides instead of distracts.',
     tags: ['UI / UX', 'Design system', 'Prototyping'],
+    tone: 'border-accent2/35 bg-accent2/12 text-accent2 group-hover:bg-accent2 group-hover:text-white',
+    labelTone: 'text-accent2',
   },
   {
     Icon: Code2,
     title: 'Develop',
     text: 'Clean, typed, tested code. Fast React frontends, secure APIs and databases that scale with the product.',
     tags: ['React', 'Node / .NET', 'SQL / NoSQL'],
+    tone: 'border-emerald/35 bg-emerald/12 text-emerald group-hover:bg-emerald group-hover:text-white',
+    labelTone: 'text-emerald',
   },
   {
     Icon: Rocket,
     title: 'Deploy',
     text: 'Dockerised builds, Nginx, CI pipelines and monitoring — shipped, measured and iterated after launch.',
     tags: ['Docker', 'CI / CD', 'Performance'],
+    tone: 'border-accent3/35 bg-accent3/12 text-accent3 group-hover:bg-accent3 group-hover:text-white',
+    labelTone: 'text-accent3',
   },
 ]
 
-/** "How I work": pinned horizontal scroll on desktop, responsive stacked grid on tablet/mobile. */
+/** "How I work": pinned horizontal scroll on desktop, responsive grid below 1024px. */
 export default function Process() {
   const root = useRef(null)
   const track = useRef(null)
@@ -132,27 +140,27 @@ export default function Process() {
       <div className="proc-pin container-x">
         <div className="overflow-hidden lg:-mx-6 lg:px-6">
           <ol ref={track} className="grid gap-4 sm:grid-cols-2 lg:flex lg:w-max lg:flex-row lg:gap-6">
-            {steps.map(({ Icon, title, text, tags }, i) => (
+            {steps.map(({ Icon, title, text, tags, tone, labelTone }, i) => (
               <li
                 key={title}
-                className="proc-card glass group relative overflow-hidden rounded-[2rem] bg-card p-6 transition-colors hover:border-line-strong hover:bg-card-hover sm:p-8 lg:h-[25rem] lg:w-[min(32rem,42vw)] lg:min-w-[26rem]"
+                className="proc-card glass spot group relative overflow-hidden rounded-[2rem] bg-card p-6 sm:p-8 lg:h-[25rem] lg:w-[min(32rem,42vw)] lg:min-w-[26rem]"
               >
                 <span
                   aria-hidden
-                  className="proc-num text-outline pointer-events-none absolute -right-3 -top-6 font-display text-[9.5rem] font-bold leading-none opacity-65 sm:text-[10.5rem]"
+                  className="proc-num text-outline pointer-events-none absolute -right-3 -top-6 font-display text-[9.5rem] font-bold leading-none opacity-75 sm:text-[10.5rem]"
                 >
                   0{i + 1}
                 </span>
                 <div className="relative flex h-full flex-col">
-                  <span className="proc-in grid size-13 place-items-center rounded-2xl border border-line bg-surface text-fg transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
+                  <span className={`proc-in grid size-13 place-items-center rounded-2xl border transition-all duration-300 ${tone}`}>
                     <Icon size={22} />
                   </span>
-                  <p className="proc-in mt-6 font-mono text-xs uppercase tracking-[0.3em] text-muted">Step 0{i + 1}</p>
+                  <p className={`proc-in mt-6 font-mono text-xs font-semibold uppercase tracking-[0.3em] ${labelTone}`}>Step 0{i + 1}</p>
                   <h3 className="proc-in mt-2 font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl">{title}</h3>
                   <p className="proc-in mt-3 max-w-md text-sm leading-relaxed text-shade sm:text-base">{text}</p>
                   <ul className="proc-in mt-auto flex flex-wrap gap-2 pt-6">
                     {tags.map((t) => (
-                      <li key={t} className="rounded-full border border-line bg-bg2 px-3 py-1 text-xs text-shade">
+                      <li key={t} className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-shade">
                         {t}
                       </li>
                     ))}
@@ -163,14 +171,13 @@ export default function Process() {
           </ol>
         </div>
 
-        {/* Desktop GSAP DrawSVG track + solid progress bar */}
         <div aria-hidden className="mt-8 hidden lg:block">
           <svg viewBox="0 0 1000 16" className="mb-2 h-4 w-full" preserveAspectRatio="none">
             <line x1="0" y1="8" x2="1000" y2="8" stroke="var(--line)" strokeWidth="1" strokeDasharray="4 6" />
-            <line className="proc-svg-line" x1="0" y1="8" x2="1000" y2="8" stroke="var(--accent)" strokeWidth="1.5" />
+            <line className="proc-svg-line" x1="0" y1="8" x2="1000" y2="8" stroke="var(--accent)" strokeWidth="2" />
           </svg>
-          <div className="h-[2px] w-full overflow-hidden rounded-full bg-surface">
-            <div className="proc-bar h-full origin-left scale-x-0 bg-accent" />
+          <div className="h-[3px] w-full overflow-hidden rounded-full bg-surface">
+            <div className="proc-bar h-full origin-left scale-x-0 bg-accent2" />
           </div>
         </div>
       </div>

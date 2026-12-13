@@ -84,9 +84,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <p aria-label={profile.name} className="flex select-none justify-center overflow-hidden px-2 pb-2 pt-2 font-display text-[clamp(2.8rem,13.2vw,22rem)] font-bold leading-[0.8] tracking-tighter text-surface">
+      <p aria-label={profile.name} className="flex select-none justify-center overflow-hidden px-2 pb-2 pt-2 font-display text-[clamp(2.8rem,13.2vw,22rem)] font-bold leading-[0.8] tracking-tighter text-shade/25">
         {letters.map((c, i) => (
-          <span key={i} aria-hidden className="ft-ch inline-block [-webkit-text-stroke:1px_color-mix(in_oklab,var(--fg)_14%,transparent)]">
+          <span key={i} aria-hidden className="ft-ch inline-block">
             {c}
           </span>
         ))}

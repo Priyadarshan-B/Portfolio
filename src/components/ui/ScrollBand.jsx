@@ -49,8 +49,8 @@ export default function ScrollBand({ rows }) {
         >
           {[...words, ...words].map((w, i) => (
             <Fragment key={i}>
-              <span className={(i + r) % 2 ? 'text-outline' : 'text-fg/90'}>{w}</span>
-              <span className="text-[0.35em] text-muted">✦</span>
+              <span className={(i + r) % 2 ? 'text-outline' : 'text-fg'}>{w}</span>
+              <span className={`text-[0.35em] ${(i + r) % 2 ? 'text-accent2' : 'text-accent'}`}>✦</span>
             </Fragment>
           ))}
         </div>

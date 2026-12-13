@@ -1,6 +1,6 @@
 /**
- * High-frequency 60fps telemetry bridge between Three.js useFrame loops and the HUD.
- * Mutated directly outside React state so camera/planet tracking causes zero re-renders.
+ * 60fps bridge between Three.js useFrame loops and the Universe HUD.
+ * Stored outside React state so camera & beacon tracking never trigger re-renders.
  */
 export const liveTelemetry = {
   heading: 0,
@@ -9,9 +9,10 @@ export const liveTelemetry = {
   pitch: 0,
   travel: false,
   warpAmt: 0,
+  scanPulse: 0, // 0..1 expanding wave progress
   hoveredId: null,
   target2d: null,
-  planets: {},
+  beacons: {},
 }
 
 export function resetTelemetry() {
@@ -21,7 +22,8 @@ export function resetTelemetry() {
   liveTelemetry.pitch = 0
   liveTelemetry.travel = false
   liveTelemetry.warpAmt = 0
+  liveTelemetry.scanPulse = 0
   liveTelemetry.hoveredId = null
   liveTelemetry.target2d = null
-  liveTelemetry.planets = {}
+  liveTelemetry.beacons = {}
 }

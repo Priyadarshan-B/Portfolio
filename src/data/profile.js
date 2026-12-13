@@ -33,7 +33,7 @@ export const services = [
 
 const dev = (n, v = 'original') => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${n}/${n}-${v}.svg`
 const svg = (body) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${body}</svg>`)}`
-// generic glyphs for BI tools that have no open icon
+
 const biIcon = svg('<rect x="3" y="11" width="4" height="10" rx="1" fill="#f2c811"/><rect x="9" y="7" width="4" height="14" rx="1" fill="#e8b10c"/><rect x="15" y="3" width="4" height="18" rx="1" fill="#c99700"/>')
 const sheetIcon = svg('<rect x="3" y="3" width="18" height="18" rx="3" fill="#1f9d55"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>')
 

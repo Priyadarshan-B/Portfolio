@@ -31,8 +31,15 @@ function Shell() {
     window.scrollTo(0, 0)
     if (home && hash) setTimeout(() => scrollToTarget(hash, { immediate: true }), 60)
     const t = setTimeout(() => ScrollTrigger.refresh(), 180)
+    document.fonts?.ready?.then(() => ScrollTrigger.refresh())
     return () => clearTimeout(t)
   }, [pathname, hash, home])
+
+  useEffect(() => {
+    if (!ready) return
+    const t = setTimeout(() => ScrollTrigger.refresh(), 120)
+    return () => clearTimeout(t)
+  }, [ready])
 
   // Global Cmd/Ctrl+K shortcut for quick command menu
   useEffect(() => {

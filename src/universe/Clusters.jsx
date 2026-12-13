@@ -7,31 +7,31 @@ import { starVert, starFrag } from './shaders'
 const C = (h) => new THREE.Color(h)
 
 const GALAXIES = [
-  { p: [-1150, 420, -900], r: 220, rot: [1.1, 0.3], arms: 2, core: '#f2f2f8', arm: '#8a90a2' },
-  { p: [1250, -260, -700], r: 170, rot: [0.4, -0.6], arms: 3, core: '#e6e8f0', arm: '#72788a' },
-  { p: [300, 700, 1250], r: 150, rot: [1.4, 0.2], arms: 2, core: '#eceef4', arm: '#969cad' },
-  { p: [-900, -520, 1050], r: 130, rot: [0.2, 1.2], arms: 4, core: '#e0e2ea', arm: '#6c7080' },
-  { p: [1350, 520, 600], r: 110, rot: [0.9, -1.1], arms: 2, core: '#f4f4fa', arm: '#7d8292' },
+  { p: [-1150, 420, -900], r: 220, rot: [1.1, 0.3], arms: 2, core: '#ffe2b0', arm: '#60a5fa' },
+  { p: [1250, -260, -700], r: 170, rot: [0.4, -0.6], arms: 3, core: '#fff1d6', arm: '#a78bfa' },
+  { p: [300, 700, 1250], r: 150, rot: [1.4, 0.2], arms: 2, core: '#ffd9a8', arm: '#22d3ee' },
+  { p: [-900, -520, 1050], r: 130, rot: [0.2, 1.2], arms: 4, core: '#ffe9c4', arm: '#f472b6' },
+  { p: [1350, 520, 600], r: 110, rot: [0.9, -1.1], arms: 2, core: '#fff3e0', arm: '#818cf8' },
 ]
 
 const CLUSTERS = [
-  { p: [-420, 210, -380], r: 26, c: '#d8dce6' },
-  { p: [520, -160, -300], r: 22, c: '#b8becc' },
-  { p: [380, 260, 520], r: 30, c: '#e6e8f0' },
-  { p: [-600, -230, 260], r: 24, c: '#9da3b4' },
-  { p: [80, 380, -620], r: 20, c: '#cfd3df' },
+  { p: [-420, 210, -380], r: 26, c: '#fcd34d' },
+  { p: [520, -160, -300], r: 22, c: '#93c5fd' },
+  { p: [380, 260, 520], r: 30, c: '#fde68a' },
+  { p: [-600, -230, 260], r: 24, c: '#67e8f9' },
+  { p: [80, 380, -620], r: 20, c: '#f9a8d4' },
   { p: [-260, -340, -560], r: 18, c: '#ffffff' },
-  { p: [700, 120, 80], r: 28, c: '#c4c8d6' },
+  { p: [700, 120, 80], r: 28, c: '#c4b5fd' },
 ]
 
 const NEBULAE = [
-  { p: [-1100, 380, -880], s: 620, c: '#545868', o: 0.14 },
-  { p: [1200, -240, -680], s: 520, c: '#424654', o: 0.12 },
-  { p: [-430, 220, -390], s: 220, c: '#747888', o: 0.1 },
-  { p: [560, -150, -310], s: 200, c: '#646878', o: 0.1 },
-  { p: [380, 270, 520], s: 260, c: '#585c6a', o: 0.08 },
-  { p: [-880, -500, 1020], s: 480, c: '#4a4e5e', o: 0.1 },
-  { p: [0, -600, -1300], s: 900, c: '#383c4a', o: 0.11 },
+  { p: [-1100, 380, -880], s: 620, c: '#2563eb', o: 0.16 },
+  { p: [1200, -240, -680], s: 520, c: '#7c3aed', o: 0.14 },
+  { p: [-430, 220, -390], s: 220, c: '#ec4899', o: 0.12 },
+  { p: [560, -150, -310], s: 200, c: '#06b6d4', o: 0.12 },
+  { p: [380, 270, 520], s: 260, c: '#f59e0b', o: 0.08 },
+  { p: [-880, -500, 1020], s: 480, c: '#8b5cf6', o: 0.11 },
+  { p: [0, -600, -1300], s: 900, c: '#1d4ed8', o: 0.12 },
 ]
 
 const gauss = (r) => {
@@ -82,15 +82,6 @@ function build(compact) {
       tmp.copy(c).lerp(C('#ffffff'), rand() * 0.5)
       push(v, 1 + rand() ** 3 * 3.2, tmp)
     }
-  }
-
-  const ring = compact ? 1600 : 3800
-  const dust = [C('#6f7484'), C('#989ead'), C('#c6cad6')]
-  for (let i = 0; i < ring; i++) {
-    const a = rand() * Math.PI * 2
-    const r = 250 + gauss(rand) * 14 + rand() * 30
-    v.set(Math.cos(a) * r, gauss(rand) * 3.5, Math.sin(a) * r)
-    push(v, 0.8 + rand() * 1.5, dust[(rand() * 3) | 0])
   }
 
   const g = new THREE.BufferGeometry()
@@ -152,7 +143,7 @@ export default function Clusters({ compact }) {
       ))}
       {GALAXIES.map((g, i) => (
         <sprite key={`gc${i}`} position={g.p} scale={[g.r * 0.9, g.r * 0.9, 1]}>
-          <spriteMaterial map={tex} color={g.core} opacity={0.48} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+          <spriteMaterial map={tex} color={g.core} opacity={0.52} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
         </sprite>
       ))}
     </group>

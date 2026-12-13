@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { Check, Copy, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { Check, Copy, Loader2, Mail, MapPin, Phone, Rocket } from 'lucide-react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
 import { useReveal } from '../hooks/useReveal'
 import { profile } from '../data/profile'
@@ -25,6 +25,8 @@ const topics = ['Full-Stack App', 'Data Dashboard', 'Freelance Project', 'Full-T
 export default function Contact() {
   const root = useRef(null)
   const form = useRef(null)
+  const rocketRef = useRef(null)
+  const rocketTl = useRef(null)
   const [sending, setSending] = useState(false)
   const [topic, setTopic] = useState(topics[0])
   const [copied, setCopied] = useState('')
@@ -47,6 +49,45 @@ export default function Contact() {
 
   const clear = useCallback(() => setToast(null), [])
 
+  /**
+   * Launches the Rocket icon out to the right, loops smoothly in a curved arc
+   * overhead, sweeps down on the left, and docks right back into the same spot.
+   */
+  const launchRocket = () => {
+    const el = rocketRef.current
+    if (!el || prefersReducedMotion()) return
+    rocketTl.current?.kill()
+    const rect = el.getBoundingClientRect()
+    const rightSpace = Math.max(44, Math.min(108, window.innerWidth - rect.right - 22))
+    const leftSpace = Math.max(76, Math.min(185, rect.left - 24))
+    const upSpace = Math.max(68, Math.min(110, rect.top - 24))
+
+    gsap.set(el, { x: 0, y: 0, rotation: 0, scale: 1 })
+    rocketTl.current = gsap
+      .timeline()
+      .to(el, {
+        duration: 1.45,
+        ease: 'power2.inOut',
+        motionPath: {
+          path: [
+            { x: 0, y: 0 },
+            { x: rightSpace * 0.65, y: -6 },
+            { x: rightSpace, y: -upSpace * 0.45 },
+            { x: rightSpace * 0.25, y: -upSpace },
+            { x: -leftSpace * 0.55, y: -upSpace * 0.92 },
+            { x: -leftSpace, y: -upSpace * 0.32 },
+            { x: -leftSpace * 0.72, y: 18 },
+            { x: -16, y: 4 },
+            { x: 0, y: 0 },
+          ],
+          curviness: 1.65,
+          autoRotate: 45,
+        },
+      })
+      .to(el, { x: 0, y: 0, rotation: 0, scale: 1.15, duration: 0.18, ease: 'power2.out' })
+      .to(el, { scale: 1, duration: 0.22, ease: 'back.out(2)' })
+  }
+
   const copyText = async (label, value) => {
     try {
       await navigator.clipboard.writeText(value)
@@ -61,6 +102,7 @@ export default function Contact() {
   const submit = async (e) => {
     e.preventDefault()
     if (sending) return
+    launchRocket()
     setSending(true)
     try {
       const { default: emailjs } = await import('@emailjs/browser')
@@ -75,9 +117,9 @@ export default function Contact() {
   }
 
   const input =
-    'peer w-full rounded-2xl border border-line bg-bg2 px-4 pb-2.5 pt-6 text-base text-fg outline-none transition-colors placeholder-transparent focus:border-line-strong'
+    'peer w-full rounded-2xl border border-line bg-bg2/60 px-4 pb-2.5 pt-6 text-base text-fg outline-none transition-colors placeholder-transparent focus:border-accent'
   const label =
-    'pointer-events-none absolute left-4 top-4 origin-left text-sm text-muted transition-all peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-fg peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[11px]'
+    'pointer-events-none absolute left-4 top-4 origin-left text-sm text-muted transition-all peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[11px]'
 
   return (
     <section id="contact" ref={root} className="section pb-16">
@@ -85,7 +127,7 @@ export default function Contact() {
         <div className="relative mb-12 max-w-4xl sm:mb-14">
           <GhostNumber n="07" />
           <span className="eyebrow" data-reveal="up">
-            <span className="size-1.5 rounded-full bg-accent" /> <span className="font-mono text-muted">07 /</span> Contact
+            <span className="size-1.5 rounded-full bg-accent2" /> <span className="font-mono text-muted">07 /</span> Contact
           </span>
           <h2 className="h2 contact-title mt-5">
             <span className="-mb-2 block overflow-hidden pb-2">
@@ -104,7 +146,7 @@ export default function Contact() {
           <form ref={form} onSubmit={submit} data-reveal="left" className="glass spot space-y-4 rounded-3xl bg-card p-5 sm:p-9">
             <input type="hidden" name="topic" value={topic} />
             <div>
-              <p className="mb-2.5 text-xs uppercase tracking-[0.2em] text-muted">What are we building?</p>
+              <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent2">What are we building?</p>
               <div className="flex flex-wrap gap-2">
                 {topics.map((t) => (
                   <button
@@ -112,7 +154,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => setTopic(t)}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                      topic === t ? 'border-accent bg-accent text-bg' : 'border-line bg-surface text-shade hover:border-line-strong hover:text-fg'
+                      topic === t ? 'border-accent bg-accent text-white' : 'border-line bg-surface text-shade hover:border-accent/50 hover:text-fg'
                     }`}
                   >
                     {t}
@@ -141,16 +183,12 @@ export default function Contact() {
 
             <div className="flex justify-end pt-2">
               <Magnetic>
-                <button type="submit" disabled={sending} className="btn btn-primary disabled:opacity-70">
-                  {sending ? (
-                    <>
-                      <Loader2 size={17} className="animate-spin" /> Sending…
-                    </>
-                  ) : (
-                    <>
-                      Send message <Send size={15} />
-                    </>
-                  )}
+                <button type="submit" disabled={sending} className="btn btn-primary !overflow-visible disabled:opacity-80">
+                  {sending && <Loader2 size={15} className="animate-spin" />}
+                  <span>{sending ? 'Sending…' : 'Send message'}</span>
+                  <span ref={rocketRef} className="relative z-10 inline-flex shrink-0 items-center justify-center will-change-transform">
+                    <Rocket size={16} />
+                  </span>
                 </button>
               </Magnetic>
             </div>
@@ -158,16 +196,31 @@ export default function Contact() {
 
           <div className="flex flex-col gap-4" data-reveal="right">
             {[
-              { Icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}`, copy: true },
-              { Icon: Phone, label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}`, copy: true },
+              {
+                Icon: Mail,
+                label: 'Email',
+                value: profile.email,
+                href: `mailto:${profile.email}`,
+                copy: true,
+                tone: 'border-accent/30 bg-accent/12 text-accent group-hover:bg-accent group-hover:text-white',
+              },
+              {
+                Icon: Phone,
+                label: 'Phone',
+                value: profile.phone,
+                href: `tel:${profile.phone.replace(/\s/g, '')}`,
+                copy: true,
+                tone: 'border-emerald/30 bg-emerald/12 text-emerald group-hover:bg-emerald group-hover:text-white',
+              },
               {
                 Icon: MapPin,
                 label: 'Location',
                 value: profile.location,
                 href: `https://www.google.com/maps/search/${encodeURIComponent(profile.location)}`,
                 copy: false,
+                tone: 'border-amber/30 bg-amber/12 text-amber group-hover:bg-amber group-hover:text-white',
               },
-            ].map(({ Icon, label: l, value, href, copy }) => (
+            ].map(({ Icon, label: l, value, href, copy, tone }) => (
               <div
                 key={l}
                 className="glass spot group flex items-center justify-between gap-3 rounded-3xl bg-card p-4 sm:p-5"
@@ -178,7 +231,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="flex min-w-0 flex-1 items-center gap-4"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-line bg-surface text-fg transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
+                  <span className={`grid size-12 shrink-0 place-items-center rounded-2xl border transition-colors duration-300 ${tone}`}>
                     <Icon size={19} />
                   </span>
                   <span className="min-w-0">
@@ -191,9 +244,9 @@ export default function Contact() {
                     type="button"
                     onClick={() => copyText(l, value)}
                     aria-label={`Copy ${l}`}
-                    className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-shade transition-colors hover:border-line-strong hover:text-fg"
+                    className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-shade transition-colors hover:border-accent hover:text-accent"
                   >
-                    {copied === l ? <Check size={14} className="text-fg" /> : <Copy size={14} />}
+                    {copied === l ? <Check size={14} className="text-emerald" /> : <Copy size={14} />}
                   </button>
                 )}
               </div>
@@ -209,7 +262,7 @@ export default function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="grid size-10 place-items-center rounded-full border border-line bg-surface text-lg text-shade transition-colors hover:border-line-strong hover:text-fg"
+                      className="grid size-10 place-items-center rounded-full border border-line bg-surface text-lg text-shade transition-colors hover:border-accent hover:text-accent"
                     >
                       <SocialIcon id={s.id} />
                     </a>

@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import { gsap } from '../lib/gsap'
-import { MAP_VIEW, OVERVIEW, planets } from './config'
+import { MAP_VIEW, OVERVIEW, beacons } from './config'
 import { liveTelemetry } from './telemetry'
 
 const V = () => new THREE.Vector3()
@@ -13,25 +13,25 @@ const _dir = V()
 const _right = V()
 const UP = new THREE.Vector3(0, 1, 0)
 
-function followPose(planetObj, size, compact, outP, outT) {
-  const pp = planetObj.position
-  const dist = size * 7 + 10
+function followPose(beaconObj, size, compact, outP, outT) {
+  const pp = beaconObj.position
+  const dist = size * 6.5 + 14
   _o.set(pp.x, 0, pp.z).normalize()
   _t.set(-_o.z, 0, _o.x)
-  outP.copy(pp).addScaledVector(_o, -dist * 0.5).addScaledVector(_t, dist * 0.8)
-  outP.y = pp.y + dist * 0.3
+  outP.copy(pp).addScaledVector(_o, dist * 0.65).addScaledVector(_t, dist * 0.72)
+  outP.y = pp.y + dist * 0.28
   _dir.copy(pp).sub(outP).normalize()
   _right.crossVectors(_dir, UP).normalize()
   outT.copy(pp)
-  if (compact) outT.y -= dist * 0.28
+  if (compact) outT.y -= dist * 0.25
   else outT.addScaledVector(_right, dist * 0.34)
 }
 
 /**
  * GSAP camera rig:
- * intro fly-in -> free orbit -> live planet follow -> top-down orrery map mode.
+ * intro fly-in -> constellation orbit -> beacon lock-on -> top-down star-map view.
  */
-export default function Rig({ entered, activeId, mapView, registry, timeScale, compact, onReady, onUserOrbit }) {
+export default function Rig({ entered, activeId, mapView, registry, compact, onReady, onUserOrbit }) {
   const { camera, size } = useThree()
   const aspect = size.width / size.height
   const controls = useRef()
@@ -47,12 +47,12 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
     endT: V(),
   })
 
-  // Intro fly-in
+  // Intro warp-in
   useEffect(() => {
     const ctl = controls.current
     if (!ctl) return
     if (!entered) {
-      camera.position.set(0, 720, 1500)
+      camera.position.set(0, 620, 1300)
       ctl.target.set(0, 0, 0)
       ctl.enabled = false
       return
@@ -62,7 +62,7 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
     liveTelemetry.warpAmt = 0.85
     const tw = gsap.to(camera.position, {
       ...to,
-      duration: 3.6,
+      duration: 3.4,
       ease: 'power3.inOut',
       onUpdate: () => camera.lookAt(0, 0, 0),
       onComplete: () => {
@@ -72,12 +72,12 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
         onReady?.()
       },
     })
-    gsap.to(liveTelemetry, { warpAmt: 0, duration: 2.2, delay: 1.4, ease: 'power2.out' })
+    gsap.to(liveTelemetry, { warpAmt: 0, duration: 2.0, delay: 1.3, ease: 'power2.out' })
     return () => tw.kill()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entered, camera, onReady])
 
-  // Top-down Orrery Map view vs Overview transition (when no planet is locked)
+  // Top-down Star-Map vs Free Constellation Orbit
   useEffect(() => {
     const ctl = controls.current
     const st = s.current
@@ -96,7 +96,7 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
     ctl.enabled = false
     st.tween = gsap.to(st, {
       amt: 1,
-      duration: 1.6,
+      duration: 1.5,
       ease: 'power3.inOut',
       onComplete: () => {
         st.mode = 'idle'
@@ -106,7 +106,7 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
     })
   }, [mapView, activeId, aspect, camera])
 
-  // Focus or release a planet
+  // Focus or release a project Beacon
   useEffect(() => {
     const ctl = controls.current
     const st = s.current
@@ -116,16 +116,16 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
     const fovPunch = (d) => {
       gsap
         .timeline({ onUpdate: () => camera.updateProjectionMatrix() })
-        .to(camera, { fov: 67, duration: d * 0.42, ease: 'power2.in' })
-        .to(camera, { fov: 52, duration: d * 0.58, ease: 'power3.out' })
+        .to(camera, { fov: 68, duration: d * 0.4, ease: 'power2.in' })
+        .to(camera, { fov: 52, duration: d * 0.6, ease: 'power3.out' })
     }
 
     const pulseWarp = (d) => {
       gsap.killTweensOf(liveTelemetry)
       gsap
         .timeline()
-        .to(liveTelemetry, { warpAmt: 1, duration: d * 0.4, ease: 'power2.in' })
-        .to(liveTelemetry, { warpAmt: 0, duration: d * 0.6, ease: 'power2.out' })
+        .to(liveTelemetry, { warpAmt: 1, duration: d * 0.38, ease: 'power2.in' })
+        .to(liveTelemetry, { warpAmt: 0, duration: d * 0.62, ease: 'power2.out' })
     }
 
     if (activeId != null) {
@@ -140,10 +140,9 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
       ctl.enabled = false
       ctl.autoRotate = false
       st.amt = 0
-      st.tween = gsap.to(st, { amt: 1, duration: 2.3, ease: 'power3.inOut' })
-      fovPunch(2.3)
-      pulseWarp(2.3)
-      gsap.to(timeScale, { current: 0.12, duration: 1.2 })
+      st.tween = gsap.to(st, { amt: 1, duration: 2.1, ease: 'power3.inOut' })
+      fovPunch(2.1)
+      pulseWarp(2.1)
     } else if (st.id != null) {
       st.start.p.copy(camera.position)
       st.start.t.copy(ctl.target)
@@ -151,7 +150,7 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
       st.amt = 0
       st.tween = gsap.to(st, {
         amt: 1,
-        duration: 2.0,
+        duration: 1.9,
         ease: 'power3.inOut',
         onComplete: () => {
           st.mode = 'idle'
@@ -160,11 +159,10 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
           ctl.autoRotate = !mapView
         },
       })
-      fovPunch(2.0)
-      pulseWarp(2.0)
-      gsap.to(timeScale, { current: 1, duration: 1.4 })
+      fovPunch(1.9)
+      pulseWarp(1.9)
     }
-  }, [activeId, camera, mapView, timeScale])
+  }, [activeId, camera, mapView])
 
   const sway = useRef({ x: 0, z: 0 })
   useFrame(() => {
@@ -182,7 +180,7 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
     if (st.mode !== 'idle') {
       if (st.mode === 'follow') {
         const obj = registry.current.get(st.id)
-        if (obj) followPose(obj, planets.find((p) => p.id === st.id).size, compact, st.endP, st.endT)
+        if (obj) followPose(obj, beacons.find((b) => b.id === st.id).size, compact, st.endP, st.endT)
       } else if (st.mode === 'return') {
         st.endP.copy(st.home.p)
         st.endT.copy(st.home.t)
@@ -193,8 +191,8 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
     }
 
     const t = state.clock.elapsedTime
-    const sx = Math.sin(t * 1.15) * 0.003
-    const sz = Math.sin(t * 0.55) * 0.007
+    const sx = Math.sin(t * 1.1) * 0.0028
+    const sz = Math.sin(t * 0.55) * 0.0065
     camera.rotateZ(sz)
     camera.rotateX(sx)
     sway.current.x = sx
@@ -218,13 +216,13 @@ export default function Rig({ entered, activeId, mapView, registry, timeScale, c
       enablePan={false}
       enableDamping
       dampingFactor={0.06}
-      minDistance={28}
-      maxDistance={950}
+      minDistance={30}
+      maxDistance={900}
       rotateSpeed={0.55}
       zoomSpeed={0.75}
       autoRotate
-      autoRotateSpeed={0.22}
-      maxPolarAngle={Math.PI * 0.64}
+      autoRotateSpeed={0.25}
+      maxPolarAngle={Math.PI * 0.7}
       minPolarAngle={Math.PI * 0.05}
       onStart={onUserOrbit}
     />

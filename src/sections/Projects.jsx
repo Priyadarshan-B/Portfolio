@@ -204,9 +204,9 @@ export default function Projects() {
                 className="group relative block w-full overflow-hidden rounded-[1.75rem] border border-line bg-bg2 text-left shadow-[0_36px_100px_-36px_rgba(0,0,0,0.95)] transition-colors duration-500 hover:border-line-strong will-change-transform"
               >
                 <div className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
-                  <span className="size-2.5 rounded-full bg-shade/40" />
-                  <span className="size-2.5 rounded-full bg-shade/25" />
-                  <span className="size-2.5 rounded-full bg-shade/15" />
+                  <span className="size-2.5 rounded-full bg-rose" />
+                  <span className="size-2.5 rounded-full bg-amber" />
+                  <span className="size-2.5 rounded-full bg-emerald" />
                   <span className="pj-meta ml-3 truncate rounded-full border border-line bg-bg px-3 py-1 font-mono text-[11px] text-shade">
                     priyan.dev/work/{cur && slug(cur.title)}
                   </span>
@@ -269,8 +269,9 @@ export default function Projects() {
                           onClick={() => jumpToStory(i)}
                           aria-label={`Jump to ${p.title}`}
                           className={`h-1.5 rounded-full transition-all duration-400 ${
-                            i === safeIdx ? 'w-8 bg-accent' : 'w-2 bg-line-strong/40 hover:bg-shade'
+                            i === safeIdx ? 'w-8' : 'w-2 bg-line-strong/40 hover:bg-shade'
                           }`}
+                          style={i === safeIdx ? { backgroundColor: sectorTone } : undefined}
                         />
                       </li>
                     ))}

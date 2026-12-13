@@ -251,6 +251,11 @@ function tone(freq, dur, vol, type = 'sine', when = 0, slideTo) {
 
 export function blip() { if (ctx && !muted) tone(1500, 0.07, 0.05, 'sine', 0, 2100) }
 export function select() { if (ctx && !muted) { tone(880, 0.09, 0.07, 'triangle'); tone(1320, 0.14, 0.07, 'triangle', 0.08) } }
+export function sonar() {
+  if (!ctx || muted) return
+  tone(640, 0.45, 0.09, 'sine', 0, 420)
+  tone(1280, 0.35, 0.04, 'triangle', 0.05, 960)
+}
 export function boot() {
   if (!ctx || muted) return
   ;[523, 659, 784, 1047, 1568].forEach((f, i) => tone(f, 0.16, 0.05, 'sine', i * 0.085))

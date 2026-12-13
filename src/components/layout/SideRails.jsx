@@ -96,7 +96,7 @@ export default function SideRails({ ready }) {
         </p>
 
         <nav aria-label="Sections" className="flex flex-col items-center gap-3">
-          <span className={`rail-active ${vertical} mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-shade`}>{sections[0].label}</span>
+          <span className={`rail-active ${vertical} mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-accent2`}>{sections[0].label}</span>
           {sections.map((s, i) => (
             <button
               key={s.id}
@@ -138,8 +138,8 @@ export default function SideRails({ ready }) {
       <aside className="rail-r pointer-events-auto absolute inset-y-0 right-6 flex w-10 flex-col items-center justify-between py-8">
         <div className="flex flex-col items-center gap-3">
           <span className="relative flex size-2">
-            <span className="absolute inset-0 animate-[pulse-ring_2s_ease-out_infinite] rounded-full bg-accent" />
-            <span className="size-2 rounded-full bg-accent" />
+            <span className="absolute inset-0 animate-[pulse-ring_2s_ease-out_infinite] rounded-full bg-emerald" />
+            <span className="size-2 rounded-full bg-emerald" />
           </span>
           <p className={`${vertical} font-mono text-[11px] uppercase tracking-[0.35em] text-muted`}>
             IST <span className="tabular-nums text-fg">{time}</span> · Open to work

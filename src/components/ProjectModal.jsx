@@ -141,12 +141,12 @@ export default function ProjectModal({ project, onClose }) {
             </ul>
 
             <div className="pm-in grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-line bg-surface p-4">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-muted">Challenge</p>
+              <div className="rounded-2xl border border-rose/25 bg-rose/5 p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-rose">Challenge</p>
                 <p className="mt-2 text-sm leading-relaxed text-shade">{p.challenges}</p>
               </div>
-              <div className="rounded-2xl border border-line bg-surface p-4">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-fg">Solution</p>
+              <div className="rounded-2xl border border-emerald/25 bg-emerald/5 p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald">Solution</p>
                 <p className="mt-2 text-sm leading-relaxed text-shade">{p.solutions}</p>
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function ProjectModal({ project, onClose }) {
             <ul className="pm-in space-y-1.5 text-sm text-shade">
               {p.features.map((f) => (
                 <li key={f} className="flex items-center gap-2.5">
-                  <span className="size-1.5 rounded-full bg-accent" />
+                  <span className="size-1.5 rounded-full bg-accent2" />
                   {f}
                 </li>
               ))}

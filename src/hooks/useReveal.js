@@ -45,6 +45,7 @@ export function useReveal(scope, deps = []) {
           once: true,
           onEnter: reveal,
           onEnterBack: reveal,
+          onLeave: reveal,
         })
       })
     },

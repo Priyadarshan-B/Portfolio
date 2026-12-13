@@ -10,5 +10,5 @@ export default function ScrollProgress() {
       scrollTrigger: { start: 0, end: 'max', scrub: 0.25, invalidateOnRefresh: true },
     })
   })
-  return <div ref={bar} aria-hidden className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-accent" />
+  return <div ref={bar} aria-hidden className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-accent/65" />
 }

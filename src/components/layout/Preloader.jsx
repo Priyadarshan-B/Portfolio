@@ -51,7 +51,7 @@ export default function Preloader({ onDone }) {
             </span>
           ))}
         </div>
-        <p className="pl-sub font-mono text-[10px] uppercase tracking-[0.42em] text-muted">Full-Stack · Data · DevOps</p>
+        <p className="pl-sub font-mono text-[10px] uppercase tracking-[0.42em] text-accent2">Full-Stack · Data · DevOps</p>
         <div className="h-[2px] w-full overflow-hidden rounded-full bg-surface">
           <div ref={bar} className="h-full origin-left scale-x-0 bg-accent" />
         </div>
