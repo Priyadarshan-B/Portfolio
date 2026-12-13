@@ -18,6 +18,7 @@ export default function obfuscate() {
         identifierNamesGenerator: 'hexadecimal',
         renameGlobals: false,
         renameProperties: false, // would break React props / DOM / GSAP targets
+        ignoreImports: true, // preserve static & dynamic import specifiers for bundler chunking
         stringArray: true,
         stringArrayThreshold: 0.85,
         stringArrayEncoding: ['base64'],

@@ -6,7 +6,9 @@ import { nebulaVert, nebulaFrag, starVert, starFrag } from './shaders'
 
 export function Nebula() {
   const mat = useRef()
-  useFrame((s) => { mat.current.uniforms.uTime.value = s.clock.elapsedTime })
+  useFrame((s) => {
+    mat.current.uniforms.uTime.value = s.clock.elapsedTime
+  })
   return (
     <mesh renderOrder={-10} frustumCulled={false}>
       <sphereGeometry args={[1800, 48, 32]} />
@@ -15,7 +17,7 @@ export function Nebula() {
   )
 }
 
-const palette = ['#ffffff', '#cfe3ff', '#ffe9c9', '#bfa8ff', '#9ff2ff'].map((c) => new THREE.Color(c))
+const palette = ['#ffffff', '#e4e6ef', '#c4c8d6', '#9ca2b4', '#d6dae6'].map((c) => new THREE.Color(c))
 
 export function Stars({ count = 4000 }) {
   const mat = useRef()
@@ -23,13 +25,16 @@ export function Stars({ count = 4000 }) {
   const { gl } = useThree()
   const geo = useMemo(() => {
     const rand = rng(count)
-    const pos = new Float32Array(count * 3), size = new Float32Array(count), phase = new Float32Array(count), color = new Float32Array(count * 3)
+    const pos = new Float32Array(count * 3)
+    const size = new Float32Array(count)
+    const phase = new Float32Array(count)
+    const color = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
       const r = 500 + rand() * 900
       const th = rand() * Math.PI * 2
       const ph = Math.acos(2 * rand() - 1)
       pos.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3)
-      size[i] = rand() ** 3 * 5 + 1.2
+      size[i] = rand() ** 3 * 4.8 + 1.1
       phase[i] = rand()
       palette[(rand() * palette.length) | 0].toArray(color, i * 3)
     }
@@ -40,15 +45,24 @@ export function Stars({ count = 4000 }) {
     g.setAttribute('aColor', new THREE.BufferAttribute(color, 3))
     return g
   }, [count])
+
   useFrame((s, dt) => {
     mat.current.uniforms.uTime.value = s.clock.elapsedTime
     mat.current.uniforms.uPx.value = gl.getPixelRatio()
     group.current.rotation.y += dt * 0.004
   })
+
   return (
     <points ref={group} geometry={geo} frustumCulled={false}>
-      <shaderMaterial ref={mat} vertexShader={starVert} fragmentShader={starFrag} transparent depthWrite={false} blending={THREE.AdditiveBlending}
-        uniforms={{ uTime: { value: 0 }, uPx: { value: 1 } }} />
+      <shaderMaterial
+        ref={mat}
+        vertexShader={starVert}
+        fragmentShader={starFrag}
+        transparent
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+        uniforms={{ uTime: { value: 0 }, uPx: { value: 1 } }}
+      />
     </points>
   )
 }

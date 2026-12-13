@@ -1,10 +1,10 @@
 // Single source of truth for portfolio + 3D universe.
 // images are file names inside the storage bucket (see lib/assets.js).
 export const sectors = {
-  fullstack: { label: 'Full-Stack', color: '#4f8cff' },
-  frontend: { label: 'Frontend', color: '#ffb25b' },
-  backend: { label: 'Backend', color: '#2ee6b0' },
-  enterprise: { label: 'Enterprise', color: '#c084fc' },
+  fullstack: { label: 'Full-Stack', color: '#e4e4ec', shade: 'var(--sec-fullstack)' },
+  frontend: { label: 'Frontend', color: '#b8bcc8', shade: 'var(--sec-frontend)' },
+  backend: { label: 'Backend', color: '#8f96a6', shade: 'var(--sec-backend)' },
+  enterprise: { label: 'Enterprise', color: '#d0d3dc', shade: 'var(--sec-enterprise)' },
 }
 
 export const projects = [

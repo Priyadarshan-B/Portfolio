@@ -1,36 +1,50 @@
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap'
 
 const variants = {
-  up: { y: 48 },
-  down: { y: -40 },
-  left: { x: -60 },
-  right: { x: 60 },
-  scale: { scale: 0.88, y: 24 },
-  blur: { y: 30, filter: 'blur(12px)' },
+  up: { y: 44 },
+  down: { y: -36 },
+  left: { x: -48 },
+  right: { x: 48 },
+  scale: { scale: 0.9, y: 20 },
+  blur: { y: 24 },
+  clip: { clipPath: 'inset(12% 0% 12% 0% round 1.5rem)', y: 24 },
 }
 
 /**
- * Scroll-reveals every [data-reveal="up|left|right|scale|blur"] inside `scope`.
- * Uses ScrollTrigger.batch (one observer per variant) for cheap, staggered entrances.
+ * Scroll-reveals every [data-reveal="up|down|left|right|scale|blur|clip"] inside `scope`.
+ * Uses ScrollTrigger.batch for lightweight staggered entrances and ensures jumped-past elements appear.
  */
 export function useReveal(scope, deps = []) {
   useGSAP(
     () => {
       const root = scope.current
-      if (!root || prefersReducedMotion()) return
+      if (!root) return
+      if (prefersReducedMotion()) {
+        gsap.set(root.querySelectorAll('[data-reveal]'), { autoAlpha: 1, clearProps: 'transform,clipPath' })
+        return
+      }
       Object.entries(variants).forEach(([name, from]) => {
         const els = gsap.utils.toArray(root.querySelectorAll(`[data-reveal="${name}"]`))
         if (!els.length) return
         gsap.set(els, { autoAlpha: 0, ...from })
+        const reveal = (batch) =>
+          gsap.to(batch, {
+            autoAlpha: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            clipPath: 'inset(0% 0% 0% 0% round 1.5rem)',
+            duration: 0.9,
+            stagger: 0.08,
+            ease: 'editorial',
+            overwrite: 'auto',
+            clearProps: 'transform,clipPath',
+          })
         ScrollTrigger.batch(els, {
-          start: 'top 90%',
+          start: 'top 92%',
           once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              autoAlpha: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)',
-              duration: 1, stagger: 0.09, ease: 'power3.out', overwrite: true,
-              clearProps: 'transform,filter',
-            }),
+          onEnter: reveal,
+          onEnterBack: reveal,
         })
       })
     },
